@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大新街火災 3D 回放</title>
+<title>大新街火災｜街景比對版</title>
 
 
 
@@ -45,7 +45,7 @@ button{font:inherit}
 </style>
 <header class="top">
   <div>
-<h1><i></i> 大新街火災　<span>3D 搶救回放</span></h1>
+<h1><i></i> 大新街火災　<span>3D 搶救回放　／　街景比對版</span></h1>
 <p>2026.12.02　新北市永和區　／　大新街 61 巷周邊</p>
   </div>
 <p>拖曳旋轉　右鍵平移　滾輪縮放　點車號查看任務</p>
@@ -59,7 +59,7 @@ button{font:inherit}
   <div class="views">
     <button id="v1" type="button">全景</button>
     <button id="v2" type="button">火場近景</button>
-    <button id="v3" type="button">俯視</button><button id="v4">沿街</button><button id="tags">隱藏標籤</button><button id="build">完整街屋</button>
+    <button id="v3" type="button">俯視</button><button id="v4">沿街</button><button id="shop">59 號正面</button><button id="across">對街平房</button><button id="tags">隱藏標籤</button><button id="build">完整街屋</button>
   </div>
   <div class="warn" id="loadmsg">載入 3D 引擎中…</div>
 </div>
@@ -95,7 +95,9 @@ details li{margin:3px 0}
 </style>
 <aside class="side">
   <div>
-    <div class="ctrl">
+    <div class="cinema"><button id="burst">↻　重播起火</button><button id="sound" aria-pressed="false">音效關閉</button></div>
+<div class="caption">合成爆音預設關閉。開啟音效後按「重播起火」。</div>
+<div class="ctrl">
       <button class="main" id="play" type="button">▶ 播放</button>
       <button id="s1" type="button" aria-pressed="true">1×</button>
       <button id="s2" type="button" aria-pressed="false">2×</button>
@@ -119,14 +121,20 @@ details li{margin:3px 0}
     <summary>這個模型怎麼做的、哪些是示意</summary>
     <ul>
 <li>原型以 59 號為座標中心，周邊道路及已收錄建物取自 <a target="_blank" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>，缺樓層資料時採四層。</li>
-<li>59 號是流程表記載的搶救地點。四層依搜救樓層示意。巷口工程機具、煙火位置、街屋、剖視隔間、消防員與指揮帳篷、光線、立面與車型為示意，非現場測繪。可切換完整街屋、原始底圖或街屋剖視。</li>
+<li>以 <a target="_blank" href="https://www.google.com/maps/@25.0083575,121.5160381,3a,75y,356.05h,82.65t/data=!3m4!1e1!3m2!1sgef_DMjyUCnw8ROqTDzmjQ!2e0">Google 街景（2025 年 1 月）</a> 核對 59 號烘焙店、陽台、電桿、巷口與停車格。參考 <a target="_blank" href="https://www.cna.com.tw/news/asoc/202612030269.aspx">中央社隔日照片</a> 呈現店面與對街平房受波及。四層依搜救紀錄示意，建築尺寸、災損時序、車位、機具、人員及施工點未經測繪。</li>
+<li>依 <a target="_blank" href="https://news.tvbs.com.tw/local/4059982">TVBS 監視器畫面報導</a> 設計路面爆燃及約兩層樓高的火舌。14:23 是受理時間，動畫在此節點插入數秒爆燃示意。爆音為合成，非現場錄音。</li>
+<li>原表南勢分隊有兩列經更正為同一車號南勢16，合併第三面任務、保留永和路一段 129 號水源配置。全表 54 列按車號與單位去重後共 53 車。</li>
       <li>車輛位置：依流程表「部署概要」的街名與門牌擺放，同一條街上的先後順序為示意。</li>
       <li>水線：消防栓位置取自門牌座標；水線走向與射水方向為示意。中和11、72、73 與永平11、12 未填結束時間，沿用原版推估顯示到 16:40。16:04 後的水流表示殘火處理時段。</li>
-<li>依 <a target="_blank" href="https://www.nfa.gov.tw/cht/index.php?article_id=22429&code=list&flag=detail&ids=22">消防署結報</a> 標記受理、控制、截斷、撲滅及處理完畢。<a target="_blank" href="https://www.cna.com.tw/news/asoc/202612020199.aspx">中央社報導</a>記載 61 巷。煙火強度、出勤路徑與水流為動畫推估。流程表的永利11 到場早於結報，兩者並列。部分出發晚於到達，採到達欄。</li><li>中和11、72、73 的 14:33 放水為原型推估。放水車數含供水與推估。救出及後送僅計有明確時間的紀錄，非總傷患數。中和11 另記救出 8 人，時間未填。</li>
+<li>依 <a target="_blank" href="https://www.nfa.gov.tw/cht/index.php?article_id=22429&code=list&flag=detail&ids=22">消防署結報</a> 標記受理、控制、截斷、撲滅及處理完畢。<a target="_blank" href="https://www.cna.com.tw/news/asoc/202612020199.aspx">中央社報導</a>記載 61 巷。火煙強度、出勤路徑與水流為動畫推估。流程表的永利11 到場早於結報，兩者並列。部分出發晚於到達，採到達欄。</li><li>中和11、72、73 的 14:33 放水為原型推估。放水車數含供水與推估。救出及後送僅計有明確時間的紀錄，非總傷患數。中和11 另記救出 8 人，時間未填。</li>
       <li>安和、民生、海山、慈福、德音、南雅、永利31 與 4 輛指揮車表中無停放位置，不放上地圖，只計入到場數。</li>
     </ul>
   </details>
-</aside><style>.top{padding:14px 24px;align-items:center;background:#0c151f;border-bottom:1px solid #324352}
+</aside><style>
+.cinema{display:flex;gap:7px;margin-bottom:6px}.cinema button{color:#ffba99;background:#3c2926;border:1px solid #96563f;font:bold 14px Microsoft JhengHei;flex:1;border-radius:7px;cursor:pointer;padding:11px 2px}
+#sound{color:#cee1ec;background:#1d3040;border-color:#35536a}#sound[aria-pressed=true]{background:#17584e;color:#c8ffea}.caption{color:#abbfce;font-size:12px;margin-bottom:12px}.views button{padding:6px 8px}.views{gap:4px}.top h1 span{font-size:14px}.lb.big{background:#ae421fee}.lb.road{font-weight:bold}.lb.cp{font-size:11px}
+@media(max-width:600px){.top h1{font-size:19px}.top h1 span{font-size:11px}.views button{min-height:25px;padding:4px}.stage{height:55svh}.warn{right:5px}}
+</style><style>.top{padding:14px 24px;align-items:center;background:#0c151f;border-bottom:1px solid #324352}
 .top h1{font-size:23px;letter-spacing:.04em}.top h1 span{font-size:16px;color:#a8bccd}.top h1 i{display:inline-block;background:#ff713f;width:5px;height:21px;vertical-align:-2px;margin-right:4px}
 .side{background:#101c28;border-left:1px solid #374854;gap:13px;padding:19px;scrollbar-width:thin;scrollbar-color:#415769 #101c28}
 .jump{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}
@@ -1232,8 +1240,7 @@ const V=[
  {id:'中和71',a:'14:31',k:'gear',p:2,at:[zzX(-50)+1,-50],rt:'ZS',n:'停中正路；協助器材運送。'},
  {id:'中和91',a:'14:31',k:'ems',p:2,at:[-108,dxY(-108)],rt:'DW',n:'擔任大傷 6 號，集結民眾至指揮站並清點人數。停放位置未記載，示意擺放。'},
  {id:'南勢11',a:'14:33',k:'water',p:2,at:[6,-54],rt:'ZQ',ws:'14:35',we:'16:18',hyd:'h1',hose:3,n:'停自強街 32 巷巷口，佔據 32 巷 3 號消防栓；人員於第三面滅火及防護。'},
- {id:'南勢16',a:'14:33',k:'water',p:4,at:[-196,18],rt:'YH',ws:'14:35',we:'16:18',hyd:'h3',hose:14,long:1,n:'停永和路一段 129 號，佔據該處消防栓；14 條水帶沿大新街延伸，人員集結第三面滅火及防護。'},
- {id:'南勢46',a:'14:33',k:'fire',p:2,at:[-14,-44],rt:'ZQ',n:'人員於第三面滅火及防護。停放位置未記載，示意擺放。'},
+ {id:'南勢16',a:'14:33',k:'water',p:4,at:[-196,18],rt:'YH',ws:'14:35',we:'16:18',hyd:'h3',hose:14,long:1,n:'停永和路一段 129 號，佔據該處消防栓；14 條水帶沿大新街延伸，人員集結第三面滅火及防護。同車兩筆紀錄已合併，配置人數採有水源詳載的紀錄，另筆 2 人未重複累加。'},
  {id:'秀山11',a:'14:34',k:'fire',p:2,at:[-34,-42],rt:'ZQ',n:'人員於第三面滅火及防護。停放位置未記載，示意擺放。'},
  {id:'秀山91',a:'14:34',k:'ems',p:2,at:[-152,188],rt:'YH2',n:'停永和路二段，人員至大新街 44 號集結待命；後送第七名病患（瓦斯公司工人）至雙和醫院，時間未記。'},
  {id:'員山93',a:'14:39',k:'ems',p:2,at:[-187,40],rt:'YH',n:'停永和路一段 172 號附近；後送 1 名患者至雙和醫院，時間未記。'},
@@ -1245,7 +1252,7 @@ const V=[
 ].map(v=>({...v,a:T(v.a),ws:v.ws?T(v.ws):null,we:v.we?T(v.we):null,lv:v.leave?T(v.leave):null}));
 const OFF=[['永利31','14:31'],['安和11','14:38'],['安和16','14:38'],['安和91','14:38'],['永和中隊指揮車','14:39'],['民生11','14:44'],['民生12','14:44'],['民生92','14:44'],['海山11','14:48'],['海山16','14:48'],['海山42','14:48'],['海山423','14:48'],['海山71','14:48'],['慈福11','14:49'],['慈福12','14:49'],['慈福432','14:49'],['慈福93','14:49'],['慈福71','14:50'],['德音16','14:52'],['德音42','14:52'],['德音45','14:52'],['德音91','14:52'],['南雅42','14:53'],['南雅43','14:53'],['南雅45','14:53'],['南雅71','14:53'],['南雅76','14:53'],['第四大隊指揮車','15:00'],['特搜大隊指揮車','15:04'],['第七大隊指揮車','15:07'],['安和71','16:04']].map(o=>[o[0],T(o[1])]);
 const END=T('16:40');
-const E=[['14:23','fire','消防署受理報案'],['14:29','cmd','消防署結報記載到場'],['14:50','fire','火勢控制'],['15:09','cmd','瓦斯管線截斷'],['16:04','fire','火勢撲滅、止漏'],['17:00','cmd','殘火處理完畢'],['14:25','gear','永平91 出發，表中最早出發紀錄'],['14:27','fire','永利11 到達（流程表）'],['14:30','water','永利11、12 開始放水，首道水線'],['14:31','water','永平11、12 出水；中和 5 車到達'],['14:33','gear','南勢11、16、46 到達'],['14:34','fire','永利11 救出 1 名受困民眾'],['14:35','water','南勢11、16 出水，南勢16 使用 14 條水帶'],['14:38','gear','安和 3 車到達（位置未記載）'],['14:39','cmd','永和中隊指揮車到達'],['14:41','ems','永和91 後送受傷隊員；員山 2 車到達'],['14:43','guard','員山11 於大新街 52 巷阻隔延燒'],['14:44','gear','民生 3 車到達（位置未記載）'],['14:46','ems','南勢92 接獲重傷怪手司機'],['14:48','gear','海山 5 車到達（位置未記載）'],['14:49','gear','慈福 5 車到達（位置未記載）'],['14:51','ems','受傷隊員到達永和耕莘醫院'],['14:52','gear','德音 4 車到達（位置未記載）'],['14:53','gear','南雅 5 車到達；員山11 停止放水'],['15:00','cmd','第四大隊指揮車到達'],['15:04','cmd','特搜大隊指揮車到達'],['15:07','cmd','第七大隊指揮車到達'],['15:10','rit','國光31、61 報到，擔任 RIT'],['15:12','water','員山16 由中正路 585 號消防栓中繼供水'],['16:04','gear','安和71 到達，表中最後到達'],['16:18','water','南勢11、16 停止放水'],['16:25','fire','永利11、12 轉往自強街 36、32 巷殘火處理'],['16:40','water','員山16 停止供水，最後一筆放水紀錄']].map(e=>({t:T(e[0]),c:e[1],s:e[2]})).sort((a,b)=>a.t-b.t);
+const E=[['14:23','fire','消防署受理報案'],['14:29','cmd','消防署結報記載到場'],['14:50','fire','火勢控制'],['15:09','cmd','瓦斯管線截斷'],['16:04','fire','火勢撲滅、止漏'],['17:00','cmd','殘火處理完畢'],['14:25','gear','永平91 出發，表中最早出發紀錄'],['14:27','fire','永利11 到達（流程表）'],['14:30','water','永利11、12 開始放水，首道水線'],['14:31','water','永平11、12 出水；中和 5 車到達'],['14:33','gear','南勢11、16 到達'],['14:34','fire','永利11 救出 1 名受困民眾'],['14:35','water','南勢11、16 出水，南勢16 使用 14 條水帶'],['14:38','gear','安和 3 車到達（位置未記載）'],['14:39','cmd','永和中隊指揮車到達'],['14:41','ems','永和91 後送受傷隊員；員山 2 車到達'],['14:43','guard','員山11 於大新街 52 巷阻隔延燒'],['14:44','gear','民生 3 車到達（位置未記載）'],['14:46','ems','南勢92 接獲重傷怪手司機'],['14:48','gear','海山 5 車到達（位置未記載）'],['14:49','gear','慈福 5 車到達（位置未記載）'],['14:51','ems','受傷隊員到達永和耕莘醫院'],['14:52','gear','德音 4 車到達（位置未記載）'],['14:53','gear','南雅 5 車到達；員山11 停止放水'],['15:00','cmd','第四大隊指揮車到達'],['15:04','cmd','特搜大隊指揮車到達'],['15:07','cmd','第七大隊指揮車到達'],['15:10','rit','國光31、61 報到，擔任 RIT'],['15:12','water','員山16 由中正路 585 號消防栓中繼供水'],['16:04','gear','安和71 到達，表中最後到達'],['16:18','water','南勢11、16 停止放水'],['16:25','fire','永利11、12 轉往自強街 36、32 巷殘火處理'],['16:40','water','員山16 停止供水，最後一筆放水紀錄']].map(e=>({t:T(e[0]),c:e[1],s:e[2]})).sort((a,b)=>a.t-b.t);
 const ECOL={fire:'#ff5a2a',water:'#3d8bff',guard:'#f5a030',ems:'#19b8c2',rit:'#9a7cff',gear:'#8a96a6',cmd:'#c9d3df'};
 
 /* ---------- 場景 ---------- */
@@ -1269,8 +1276,8 @@ function ribbon(path,w,color,z,opa){
   const m=new THREE.MeshBasicMaterial({color,transparent:opa<1,opacity:opa??1,side:THREE.DoubleSide,depthWrite:opa==null});
   return new THREE.Mesh(g,m);
 }
-const RW={3:15,2:12,1:8,0:4.5},RC={3:0x3b4555,2:0x353e4c,1:0x2e3643,0:0x283039};
-for(const r of ROADS)P.add(ribbon(r.p,RW[r.w],RC[r.w],0.05+r.w*0.02));
+const widthOf=r=>r.n==='大新街'?5.6:r.n==='大新街61巷'?3.4:RW[r.w];const RW={3:15,2:12,1:8,0:4.5},RC={3:0x3b4555,2:0x353e4c,1:0x2e3643,0:0x283039};
+for(const r of ROADS)P.add(ribbon(r.p,widthOf(r),RC[r.w],0.05+r.w*0.02));
 
 const bMat=new THREE.MeshLambertMaterial({color:0x5d6878});
 const bMatU=new THREE.MeshLambertMaterial({color:0x48525f,transparent:true,opacity:0.85});
@@ -1292,14 +1299,13 @@ function flush(parent){
 }
 const slab=0x98aaba,ink=0x203447,glass=0x28445a,steel=0x738998
 for(const r of ROADS)for(let i=1;i<r.p.length;i++){
- const [x,y]=r.p[i-1],[u,v]=r.p[i],a=Math.atan2(v-y,u-x),l=Math.hypot(v-y,u-x),w=RW[r.w]
+ const [x,y]=r.p[i-1],[u,v]=r.p[i],a=Math.atan2(v-y,u-x),l=Math.hypot(v-y,u-x),w=widthOf(r)
  function line(s,t,z,len,wd,col){box(x+s*Math.cos(a)-t*Math.sin(a),y+s*Math.sin(a)+t*Math.cos(a),z,len,wd,.009,col,a,true)}
- for(let k of [-1,1]){line(l/2,k*(w/2-.34),.15,l,.086,r.w?0xb9bfbb:0x995350);line(l/2,k*(w/2+.23),.04,l,.5,0x586573)}
- if(r.w)for(let j=2;j<l-1;j+=4)line(j,0,.16,1.85,.13,0xe6be66)
+ for(let k of [-1,1]){line(l/2,k*(w/2-.34),.15,l,.086,r.n==='大新街'||r.n==='大新街61巷'?0xc8574a:r.w?0xb9bfbb:0x995350);line(l/2,k*(w/2+.23),.04,l,.5,0x586573)}
+ if(r.w&&r.n!=='大新街')for(let j=2;j<l-1;j+=4)line(j,0,.16,1.85,.13,0xe6be66)
 }
-for(let j=0;j<7;j++)box(13+j*.14,-10.5+j*.91,.19,2,.4,.02,0xd7dbd9,-.17,true)
-const FB={x0:4,x1:7,y0:-2,y1:4,h:4},glow=new THREE.PointLight(0xff6022,2,23,2)
-glow.position.set(5,-1,5);P.add(glow)
+const FB={x0:4,x1:7,y0:-9,y1:-7,h:4},glow=new THREE.PointLight(0xff6022,2,23,2)
+glow.position.set(5,-7.9,3);P.add(glow)
 flush(P);function house(x,y,w,d,n,a,main=false){
  const wall=main?0xcfaa87:[0x9daeb7,0xb4aba2,0x8297a6,0xc1bfb3,0x97a3aa,0xad9283][Math.floor(rand()*6)],h=n*3.28
  function B(u,v,z,W,D,H,c,l=false){box(x+u*Math.cos(a)-v*Math.sin(a),y+u*Math.sin(a)+v*Math.cos(a),z,W,D,H,c,a,l)}
@@ -1329,25 +1335,124 @@ flush(P);function house(x,y,w,d,n,a,main=false){
  B(w*.37,-.57,z+2.52,.93,.55,.62,0xdfded4);B(w*.37,-.86,z+2.52,.56,.03,.43,steel)
  }
 }
-house(-2.1,1,10.4,15,4,-.16,true)
-for(let i=0;i<3;i++)house(-12.6-i*9.65,2.8+i*1.67,9.52,13,[5,4,4][i],-.17)
-for(let i=0;i<3;i++)house(14.9+i*8.25,-1.75-i*1.46,8.1,14,[3,5,4][i],-.17)
+const site=new THREE.Group();P.add(site)
+const dark=0x39363a,cream=0xe5dcca,gold=0xdcae65
+function sign(str,x,y,z,w,h,bg,color,a=-.17,parent=site){
+ const c=document.createElement('canvas');c.width=768;c.height=128;const g=c.getContext('2d')
+ g.fillStyle=bg;g.fillRect(0,0,768,128);g.font='bold 92px Microsoft JhengHei, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.fillText(str,384,65,736)
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.set(Math.PI/2,0,a,'ZXY');parent.add(m);return m
+}
+function B(u,v,z,w,d,h,c,t=0){box(u*.986+v*.169,-2.1-u*.169+v*.986,z,w,d,h,c,-.17,false,t)}
+B(0,6.8,4.95,6.35,12,9.9,0xbca995)
+B(0,7.5,11.13,6.25,11,2.55,0xbac1a1)
+B(0,7.5,12.51,6.9,11.9,.22,0x85948b)
+for(let f=0;f<4;f++){
+ let z=f*3.25
+ for(let i=-2;i<=2;i++){
+ B(i*1.12,f===3?1.94:.73,z+1.52,1.06,.14,f===0?2.83:2.24,f===0?0x37474e:0x534e47)
+ B(i*1.12-.52,f===3?1.82:.61,z+1.52,.063,.12,2.85,cream)
+ }
+ for(let i=0;i<4;i++){
+ B(3.19,2+i*2.75,z+1.58,.05,1.4,1.6,glass)
+ for(let k=0;k<6;k++)B(3.24,1.39+i*2.75+k*.24,z+1.58,.048,.035,1.66,slab)
+ }
+}
+for(let k of [-1,1])B(k*3.02,.38,3.2,.27,.96,6.4,cream)
+B(0,.28,3.24,6.5,1.7,.34,cream);B(0,.2,6.52,6.65,2.3,.19,0x743c2f)
+B(0,.32,9.78,6.57,1.7,.19,dark)
+for(let z of [3.47,4.43,6.7,8.92])B(0,-.5,z,6.35,.09,.09,z<5?gold:dark)
+for(let i=-12;i<=12;i++){
+ B(i*.25,-.5,7.8,.055,.085,2.45,dark)
+ for(let j=0;j<2;j++)B(i*.25,-.5,3.73+j*.46,.046,.06,.54,gold,((i+j)%2===0?.39:-.39))
+}
+for(let j=0;j<10;j++)B(0,.41,2.89-j*.075,5.8,.16,.067,steel)
+sign('愛呷胖手作烘培',-.09,-2.75,3.14,6.4,.46,'#efede6','#49423f')
+sign('59',2.94,-2.77,2.68,.42,.29,'#126953','#fff')
+B(-6.31,6.3,6.3,6.2,12,12.6,cream)
+for(let j=0;j<4;j++){
+ B(-6.31,.15,1.54+j*3.1,5.63,.27,2.6,glass)
+ B(-6.31,-.2,3+j*3.1,6.14,1.1,.21,0x8aab8a)
+ if(j)for(let k=0;k<23;k++)B(-9+k*.244,-.5,1.15+j*3.1,.03,.055,2.2,cream)
+}
+sign('YEN  |  SHOP',-6.37,-1.8,3,6,1.01,'#989799','#ffffff')
+B(10,6.48,3.46,6.3,13,6.92,0x655958);B(10,7.3,8.2,6.22,11,2.6,0xa99f93)
+for(let j=0;j<2;j++){
+ B(8.53+j*2.94,-.06,1.43,2.6,.13,2.7,0xaea99d)
+ for(let i=0;i<16;i++)B(8.53+j*2.94,-.14,.32+i*.15,2.61,.05,.023,0x625951)
+ B(8.53+j*2.94,-.26,5,1.83,.62,2.1,cream);B(8.53+j*2.94,-.6,5,1.66,.08,1.91,0x396262)
+}
+B(10,-.4,3.16,6.7,1,.23,0x486858)
+for(let i=0;i<2;i++){
+ B(6.78,2.54+5*i,4.82,.1,2.46,1.33,glass)
+ B(6.78,2.54+5*i,1.51,.1,3.6,2.75,0xaaa599)
+}
+B(5.2,26,2.04,12,4,4,0x644431)
+for(let i=0;i<12;i++)B(.2+i*.82,23.87,1.5,.75,.15,2.9,0x9c602f)
+for(let i=0;i<6;i++){
+ let u=i%2?6.26:3.83,v=3+i*2.2
+ B(u,v,.49,.58,1.59,.55,i%3?ink:0x9f332b);B(u,v+.6,.95,.57,.29,.64,ink);B(u,v,1,.56,.86,.13,dark)
+ B(u-.26,v-1,.39,.45,.48,.61,0x995437);B(u-.26,v-1,.89,.71,.65,.62,0x487246)
+}
+for(let i=0;i<2;i++){
+ let u=i?13:3.24,v=i?-.5:-.68
+ B(u,v,5.9,.31,.31,11.8,0x908779);B(u,v,10,.22,2.6,.16,ink)
+ for(let j=0;j<9;j++)B(u,v,.2+j*.235,.34,.34,.235,j%2?0xdf9927:ink)
+ B(u+.37,v,9.02,.6,.7,1.21,steel)
+}
+for(let i=0;i<8;i++){
+ let q=new THREE.CatmullRomCurve3([[-33,1,8],[-13,-2,6.4],[3.08,-3.36,7.2],[8,-4.1,6.94],[13,-4.85,7.3],[29,-7.4,6.57]].map(([x,y,z])=>new THREE.Vector3(x,y+i*.062,z+i*.195)))
+ site.add(new THREE.Mesh(new THREE.TubeGeometry(q,60,i===0?.057:.024,5,false),new THREE.MeshBasicMaterial({color:0x292630})))
+}
+for(let j=0;j<3;j++){
+ let u=4.83+j*2.62
+ B(u,-11.7,1.57,2.61,6.5,3.14,cream)
+ B(u,-8.43,1.44,2.31,.1,2.72,0x887d6b)
+ B(u,-8.37,2.85,2.42,.2,.19,0xa54932)
+}
+for(let k of [-1,1])B(7.46+k*2.05,-11.74,3.54,4.39,7,.17,0x56746b,k*.22)
+for(let i=0;i<3;i++){B(3.36,-9.57-i*2,2.52,.46,.92,.68,cream);B(3.11,-9.57-i*2,2.52,.03,.55,.48,steel)}
+B(-4.46,-14,.06,15.82,12,.11,0x45474d)
+for(let i=0;i<=6;i++){
+ let u=3.42-i*2.61;B(u,-11.6,.145,.085,6,.024,cream)
+ if(i===6||i===2)continue
+ B(u-1.3,-11.74,.71,1.97,4.63,1.01,[0x888a86,0x182334,0,0xf6efea,0x707682,0x37414c][i])
+ B(u-1.3,-12,1.47,1.81,2.7,.65,ink);B(u-1.3,-12,1.81,1.84,2.57,.1,slab)
+ for(let k of [-1,1])B(u-1.3+.64*k,-9.39,.82,.47,.09,.22,cream)
+}
+flush(site);const tower=new THREE.Group();P.add(tower);B(-6,-24,7,20,9,14,0x968d81);flush(tower);tower.visible=false
+flush(site);for(let j=0;j<3;j++){B(4+j*5,-19.7,3,4.95,9,6,0x9b958c);for(let k of [-1,1])B(4+j*5+1.27*k,-19.7,6.47,2.86,9.4,.2,steel,.41*k)}
+flush(tower)
+const burnt=new THREE.Group();P.add(burnt)
+B(0,-.604,3.12,6.34,.12,.49,0x372c25)
+for(let j=0;j<5;j++)B(-2.22+j*1.12,.27,1.52,1.04,.09,2.64,0x261f1c)
+B(7.43,-8.25,1.61,7.81,.15,3.17,0x403938);for(let i=0;i<3;i++){B(4.83+i*2.62,-8.13,1.49,2.23,.13,2.69,0x282427);for(let j=0;j<14;j++)B(4.83+i*2.62,-8.04,.21+j*.183,2.22,.06,.041,0x5c5150)}
+for(let k of [-1,1])B(7.46+k*2.05,-11.74,3.59,4.4,7,.19,0x3a3533,k*.22)
+flush(burnt)
+const rig=new THREE.Group();P.add(rig)
+for(let k of [-1,1])box(4.6,-8+k*.74,.55,3.05,.46,.73,ink,-.17)
+box(4.6,-8,1.19,2.88,1.88,.68,0xca8625,-.17);box(4.18,-8,2.06,1.45,1.63,1.44,ink,-.17);box(4.18,-8,2.84,1.57,1.72,.14,0xe5aa37,-.17)
+box(6.03,-8.2,2.26,3.04,.42,.4,0xd19b26,-.17,false,-.79);box(7.55,-8.52,1.94,2.95,.33,.35,0xeab83e,-.17,false,1.27);box(8,-8.62,.47,.8,.89,.55,dark)
+for(let x of [-6,13])for(let j of [-1,1]){
+ let y=dxY(x)+j*1.84
+ box(x,y,.23,.48,.48,.12,ink);box(x,y,.57,.26,.26,.66,0xff6824,0,true);box(x,y,.68,.27,.27,.11,cream)
+ for(let k=0;k<6;k++)box(x,y-j*(k+.5)*.29,.76,.064,.3,.062,k%2?ink:0xffb927)
+}
+flush(rig)
+
+
+
+
+for(let i=0;i<3;i++)house(-14.46-i*9.3,.8+i*1.62,9.25,12.7,[5,4,4][i],-.17)
+for(let i=0;i<3;i++)house(17.8+i*8.25,-5+i*-1.45,8.16,14,[4,5,4][i],-.17)
 for(let i=0;i<2;i++)house(17+i*11,17,10.6,17,5,-.15)
 for(let i=0;i<4;i++)house(-26+i*8,20,7.8,6,3+i%2,0)
 for(let i=0;i<2;i++)house(-50-i*9,9+i*1.45,8.8,13,4,-.16)
 for(let i=0;i<3;i++)house(-73-i*10,12+i*1.5,9.8,16,4+i%2,-.16)
 const back=new THREE.Group();P.add(back);flush(back)
 const front=new THREE.Group();P.add(front)
-for(let i=0;i<7;i++)house(7-i*9.35,-13+i*1.58,9.17,15,4+i%2,Math.PI-.17)
+for(let i=3;i<7;i++)house(7-i*9.35,-13+i*1.58,9.17,15,4+i%2,Math.PI-.17)
 for(let i=0;i<3;i++)house(23+i*9,-16-i*1.55,8.8,17,4,Math.PI-.17)
 flush(front);front.visible=false
-// 工程機具
-for(let k of [-1,1])box(6.5+k*.92,3,.68,.6,3.65,1,0x242933)
-box(6.5,3,1.38,2.3,3.1,.71,0xe39b2e);box(6,3,2.27,1.12,1.72,1.55,ink);box(6,3,3.1,1.29,1.88,.17,0xffbf43)
-box(7,1.5,3,.46,.49,4.1,0xe29219,Math.PI/2,false,.64)
-box(7,-.49,2.97,.37,.4,3.57,0xffb333,Math.PI/2,false,-.46)
-box(7,-1.43,1.1,1.25,1,.85,ink)
-for(let j=0;j<6;j++){let x=1+j*1.5;box(x,-3,.27,.44,.44,.16,ink);box(x,-3,.59,.24,.24,.59,0xff6327,0,true);box(x,-3,.66,.25,.25,.11,0xffecd2,0,true)}
 for(let x of [-48,-32,-14,24,35]){
  let y=dxY(x)+3.7
  box(x,y,3,.13,.13,5.9,steel);box(x,y-.77,6,.13,1.6,.11,steel);box(x,y-1.6,5.93,.41,.93,.15,0xffeac3,0,true)
@@ -1374,7 +1479,7 @@ function truck(g,v){
 }
 
 for(let j of [-33,-14,22,36]){let y=dxY(j)-3.4;for(let t=-1;t<=1;t++)box(j+t*.27,y-.17*t,.195,.088,.49,.04,0x18202b,-.17)}flush(P);const cut=new THREE.Group();P.add(cut)
-for(let j=-6;j<=3;j++){
+for(let j=-6;j<=3;j++){if(j>=-2&&j<=0)continue;
  const x=j<=0?7+j*9.35:14+j*9,y=dxY(x)-6.5
  function B(u,v,z,w,d,h,c){box(x+u*.986-v*.169,y-u*.169-v*.986,z,w,d,h,c,-.17)}
  B(0,8,.08,9,15,.11,0x344659)
@@ -1399,12 +1504,12 @@ function crew(x,y){
  }
  box(0,0,1.11,.36,.49,.71,suit);box(0,0,1,.38,.51,.096,hi,0,true);box(-.25,0,1.21,.21,.3,.62,ink)
  box(0,0,1.62,.31,.31,.35,ink);box(0,0,1.81,.46,.46,.08,hi);box(0,0,1.91,.34,.35,.16,hi)
- flush(group);group.position.set(x,y,0);group.rotation.z=Math.atan2(-y,5-x);P.add(group);return group
+ flush(group);group.position.set(x,y,0);group.rotation.z=Math.atan2(-8-y,5-x);P.add(group);return group
 }
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-75,right:75,bottom:-75,top:75,near:100,far:490});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00025
 ground.receiveShadow=true
-for(const g of [back,front,cut])g.traverse(m=>{if(m.isMesh&&m.material===metal)m.castShadow=m.receiveShadow=true})
+for(const g of [back,front,cut,site])g.traverse(m=>{if(m.isMesh&&m.material===metal)m.castShadow=m.receiveShadow=true})
 
 
 
@@ -1420,9 +1525,33 @@ for(const k in H){const[x,y]=H[k];const c=new THREE.Mesh(new THREE.CylinderGeome
 // 粒子貼圖
 function tex(inner,outer){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,inner);gr.addColorStop(1,outer);g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
 const tFire=tex('rgba(255,134,22,.74)','rgba(255,70,10,0)'),tSmoke=tex('rgba(70,70,74,.9)','rgba(40,40,44,0)'),tWater=tex('rgba(190,225,255,1)','rgba(60,140,255,0)');
-const flames=[],smokes=[];
-for(let i=0;i<70;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tFire,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));s.userData={ph:Math.random(),x:3+Math.random()*4,y:-2+Math.random()*5,sp:0.4+Math.random()*0.6};P.add(s);flames.push(s)}
-for(let i=0;i<60;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tSmoke,transparent:true,depthWrite:false}));s.userData={ph:Math.random(),x:3+Math.random()*5,y:-2+Math.random()*5,sp:0.25+Math.random()*0.3};P.add(s);smokes.push(s)}
+const flames=[],smokes=[];const flameMaps=[0,1,2,3].map(flameMap);function flameMap(i){
+ let c=document.createElement('canvas');c.width=96;c.height=192
+ const ctx=c.getContext('2d'),pix=ctx.createImageData(96,192)
+ for(let y=0;y<192;y++)for(let x=0;x<96;x++){
+ const h=1-y/192,w=.48*Math.pow(1-h,.67)*Math.min(1,y/15,(1-h)*5)*Math.min(1,(h+.02)*5)
+ const u=(x-48)/96+.13*Math.sin(9*h+i)*h+.042*Math.sin(18*h+i*3)
+ let f=Math.max(0,1-Math.abs(u)/Math.max(.001,w)),p=4*(y*96+x)
+ pix.data[p]=255;pix.data[p+1]=54+195*f*(1-h*.75);pix.data[p+2]=7+125*f*f*(1-h);pix.data[p+3]=Math.min(255,380*f)*Math.min(1,h*6,(1-h)*7)
+ }
+ ctx.putImageData(pix,0,0);return new THREE.CanvasTexture(c)
+}
+const tongues=Array.from({length:34},(_,i)=>{
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:flameMaps[i%4],transparent:true,depthWrite:false}));sp.renderOrder=2;P.add(sp);return sp
+})
+function burn(k,pulse){
+ tongues.forEach((s,i)=>{
+ s.visible=k>.001;if(!s.visible)return
+ const t=i*2.4+clk*5.4,x=Math.sin(i*41),y=Math.cos(i*3.79),a=(.5+.5*Math.sin(t)),h=k*(3.4+2.4*a+1.53*Math.cos(2*t+i)+1.2*(1-Math.abs(x)))
+ s.position.set(5.4+x*(2.66+pulse*3.7)+.19*Math.cos(t),-8.25+y*(1.16+pulse*1.32),.3+h*.5)
+ s.material.rotation=.22*Math.sin(t*.86)+x*.13;s.material.opacity=Math.min(.84,k*1.7)*(.72+.28*a)
+ s.scale.set((1.65+a*.73+pulse*2)*k,h,1)
+ })
+}
+
+
+for(let i=0;i<70;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tFire,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));s.userData={ph:Math.random(),x:3.15+Math.random()*4.5,y:-9.5+Math.random()*2.85,sp:0.4+Math.random()*0.6};P.add(s);flames.push(s)}
+for(let i=0;i<60;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tSmoke,transparent:true,depthWrite:false}));s.userData={ph:Math.random(),x:3+Math.random()*5,y:-9.5+Math.random()*3,sp:0.25+Math.random()*0.3};P.add(s);smokes.push(s)}
 const WMAX=900,wGeo=new THREE.BufferGeometry(),wPos=new Float32Array(WMAX*3);wGeo.setAttribute('position',new THREE.BufferAttribute(wPos,3));
 const water=new THREE.Points(wGeo,new THREE.PointsMaterial({map:tWater,size:0.56,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0x9fd0ff}));P.add(water);
 
@@ -1446,7 +1575,7 @@ truck(g,v)
   const addHose=(path,col2,w)=>{const m=ribbon(path,w||0.25,col2,0.35);m.visible=false;P.add(m);v.hoses.push(m)};
   if(v.hyd){const[hx,hy]=H[v.hyd];addHose([[hx,hy],v.at],0x5aa2ff)}
   if(v.ws!=null&&v.k!=='water'||v.id==='南勢11'||v.id==='南勢16'||v.id==='永平12'){
-    let tgt=({'永平11':[-5,-3.7],'永利11':[16,-7],'永利12':[19,-8],'中和11':[-3.5,-4.9],'中和72':[-7,-2.6],'中和73':[-10,-1.9],'南勢16':[-1,-5],'南勢11':[10,-9]})[v.id]||v.tgt||nozzle(...v.at);
+    let tgt=({'永平11':[-5,-4.5],'永利11':[16,-7],'永利12':[19,-8],'中和11':[-3.5,-4.9],'中和72':[-7,-3.6],'中和73':[-10,-3.6],'南勢16':[-1,-5],'南勢11':[10,-9]})[v.id]||v.tgt||nozzle(...v.at);
     if(v.long)addHose([v.at,[-191,26],[-156,19],[-111,12],[-65,5],[-30,-1],[-10,-4],[tgt[0],tgt[1]]],0x5aa2ff);
     else if(v.id!=='永平12'&&!v.sup)addHose(v.id==='南勢11'?[v.at,[9,-50],[12,-30],[16,-8],tgt]:v.at[0]>75?[v.at,[90,-22],tgt]:[v.at,tgt],0x5aa2ff);
     v.noz=tgt;v.person=crew(...tgt);
@@ -1464,7 +1593,7 @@ function label(text,cls,pos,onClick,bg){const el=document.createElement(onClick?
 const roadL=[['大新街',[-12,-7]],['大新街',[-120,15]],['大新街',[130,-24]],['中正路',[84,120]],['中正路',[100,-170]],['自強街',[-90,-41]],['永和路一段',[-180,70]],['福和路',[0,-128]],['自強街32巷',[17,-100]],['大新街52巷',[18,-40]],['中正路577巷',[40,50]],['永和路二段',[-150,215]],['豫溪街',[60,160]],['自強街19巷',[-130,-20]],['自強街36巷',[62,-90]]];
 for(const[n,p]of roadL)label(n,'road',[p[0],p[1],0.5]);
 for(const k in H){const[x,y,n]=H[k];label('栓 '+n.replace('自強街','').replace('永和路一段','永和路').replace('中正路',''),'hyd',[x,y,3])}
-label('59 號 · 搜救','big',[-3,8,16]);label('61 巷 · 工程區','big',[7,0,8]);
+const shopTag=label('59 號 · 烘焙店','big',[0,2,13.5]),laneTag=label('61 巷','road',[7,9,3]),fireTag=label('路面施工區','big',[6,-10,2]),bungalow=label('對街平房','cp',[6,-15,4]);
 const cp=label('指揮站 · 示意','cp',[-30,-6,4.3]);
 const rescue=label('14:34 永利11 救出 1 人','ok',[-6,-15,2]);
 const rescue8=label('中和11：1–4 樓救出 8 人（未記時）','ok',[-8,4,15]);
@@ -1511,12 +1640,12 @@ $('key').innerHTML=Object.values(TK).map(([n,c])=>`<span><i style="background:${
 /* ---------- 視角 ---------- */
 let camT=null;
 function view(p,tg){camT={p:new THREE.Vector3(...p),t:new THREE.Vector3(...tg),k:0,p0:C.position.clone(),t0:O.target.clone()}}
-const V1=[[99,205,132],[0,0,0]],V2=[[-31,44,54],[-7,3,2]],V3=[[0,285,.01],[0,0,0]];
+const V1=[[99,205,132],[0,0,0]],V2=[[-10,24,30],[1,4.8,5]],V3=[[0,285,.01],[0,0,0]];
 $('v1').onclick=()=>view(...V1);$('v2').onclick=()=>view(...V2);$('v3').onclick=()=>view(...V3);
 C.position.set(...V2[0]);O.target.set(...V2[1]);
-$('v4').onclick=()=>view([-32,7.8,1],[5,3.3,4.8])
+$('v4').onclick=()=>view([-17,4.7,4],[5,3.3,7])
 let mode=0
-$('build').onclick=()=>{mode=(mode+1)%3;cut.visible=mode===0;R.shadowMap.needsUpdate=true;back.visible=mode!==2;front.visible=mode===1;$('build').textContent=['完整街屋','原始底圖','街屋剖視'][mode]}
+$('build').onclick=()=>{mode=(mode+1)%3;cut.visible=mode===0;R.shadowMap.needsUpdate=true;tower.visible=mode===1;site.visible=back.visible=mode!==2;front.visible=mode===1;$('build').textContent=['完整街屋','簡化底圖','街屋剖視'][mode]}
 $('tags').onclick=()=>{LB.hidden=!LB.hidden;$('tags').textContent=LB.hidden?'顯示標籤':'隱藏標籤'}
 O.addEventListener('start',()=>camT=null)
 
@@ -1535,13 +1664,28 @@ const ro=new ResizeObserver(size);ro.observe(stage);size();
 const v3=new THREE.Vector3();let last=performance.now(),clk=0;
 function frame(n){
   const dt=Math.min(0.1,(n-last)/1000);last=n;clk+=dt;
-  if(playing){let t=now+dt*speed*(reduce?1:2.4);if(t>=1020){t=1020;playing=false;play.textContent='▶ 播放'}setT(t)}
+  if(playing){
+ if(sceneRun){
+ const old=age;age+=dt
+ if(old<0&&age>=0)boom()
+ setT(age<.09?862.75:863+age/60)
+ $('phase').textContent=age<.09?'起火前 · 示意':'爆燃過程 · 示意'
+ if(age>=5.6)sceneRun=false
+ }else{
+ let t=now+dt*speed*(reduce?1:2.4)
+ if(now<863&&t>=863){sceneRun=true;age=-.08;t=862.75}
+ if(t>=1020){t=1020;playing=false;play.textContent='▶ 播放'}setT(t)
+ }}
   if(camT){camT.k=Math.min(1,camT.k+dt*1.2);const e=1-(1-camT.k)**3;C.position.lerpVectors(camT.p0,camT.p,e);O.target.lerpVectors(camT.t0,camT.t,e);if(camT.k>=1)camT=null}
   // 火與煙
-const k=fireK(now);glow.intensity=k*2.7*(.9+.1*Math.sin(clk*12));
+  const rise=Math.min(1,Math.max(0,(age-.09)*2.4)),pulse=age>.09&&age<2?Math.exp(-3*(age-.09)):0
+ const k=fireK(now)*rise
+ burn(k,pulse);flash.visible=!reduce&&pulse>0;flash.scale.set(11+rise*9,8+rise*4,1);flash.material.opacity=pulse*.94
+ glow.intensity=k*2.8*(.91+.09*Math.sin(clk*12))+(reduce?0:6*pulse)
+ rig.visible=now<964;burnt.visible=site.visible&&now>=863&&age>1.3;shopTag.show=bungalow.show=site.visible
 
-  for(const s of flames){const d=s.userData;d.ph=(d.ph+dt*d.sp*1.6)%1;const life=d.ph,sz=(1.3+2.9*(1-life))*k;s.position.set(d.x+Math.sin(clk*3+d.y)*0.8,d.y,0.6+life*7.5*(0.4+k));s.scale.set(sz,sz*2.15,1);s.material.opacity=(1-life)*Math.min(1,k*.37)}
-  for(const s of smokes){const d=s.userData;d.ph=(d.ph+dt*d.sp*0.5)%1;const life=d.ph,sz=4+life*21*(0.4+k);s.position.set(d.x+life*life*26,d.y+life*18,FB.h+life*58*(0.5+k*0.6));s.scale.set(sz,sz,1);s.material.opacity=(1-life)*0.88*Math.min(1,k*2)}
+  for(const s of flames){const d=s.userData;d.ph=(d.ph+dt*d.sp*1.6)%1;const life=d.ph,sz=(1.3+2.9*(1-life))*k;s.position.set(d.x+Math.sin(clk*3+d.y)*.67+(d.x-5.4)*pulse*1.8,d.y+(d.y+8)*pulse*1.3,0.6+life*6.1*(0.4+k));s.scale.set(sz,sz*2.15,1);s.material.opacity=(1-life)*Math.min(1,k*.18)}
+  for(const s of smokes){const d=s.userData;d.ph=(d.ph+dt*d.sp*0.5)%1;const life=d.ph,sz=4+life*21*(0.4+k);s.position.set(d.x+life*life*26,d.y+life*18,FB.h+life*58*(0.5+k*0.6));s.scale.set(sz,sz,1);s.material.opacity=(life*8>age-.2?0:1)*(1-life)*0.88*Math.min(1,k*2)}
   // 水
   let wi=0;
   for(const v of V){if(!v.on||!v.noz||!v.g.visible)continue;const[nx,ny]=v.noz;const tg=v.tgt?[v.tgt[0],v.tgt[1]]:nearestFB(nx,ny);const n2=v.cannon?86:65;
@@ -1552,10 +1696,10 @@ const k=fireK(now);glow.intensity=k*2.7*(.9+.1*Math.sin(clk*12));
 const taken=[];
   const W=stage.clientWidth,Hh=stage.clientHeight;
   for(const o of labels){let p=o.pos;const v=V.find(q=>q.lb===o);if(v){if(!v.g.visible){o.el.style.display='none';continue}p=[v.g.position.x,v.g.position.y,6.5]}
-    if(!o.show){o.el.style.display='none';continue}
+    if(C.position.y<10&&Math.hypot(p[0]-C.position.x,p[1]+C.position.z)>39){o.el.style.display="none";continue}if(!o.show){o.el.style.display='none';continue}
     v3.set(p[0],p[2],-p[1]).project(C);if(v3.z>1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1){o.el.style.display='none';continue}
 const x=(v3.x+1)/2*W,y=(1-v3.y)/2*Hh,w=o.el.textContent.length*6.3+10;
- if(x<w||x>W-w||y<24||y>Hh-21||x<135&&y<105||x>W-105&&y<267||taken.some(r=>Math.abs(r.x-x)<r.w+w&&Math.abs(r.y-y)<25)){o.el.style.display='none';continue}
+ if(x<w||x>W-w||y<24||y>Hh-21||x<135&&y<105||x>W-105&&y<357||taken.some(r=>Math.abs(r.x-x)<r.w+w&&Math.abs(r.y-y)<25)){o.el.style.display='none';continue}
  taken.push({x,y,w});o.el.style.display='block';o.el.style.left=x+'px';o.el.style.top=y+'px'}
 
   requestAnimationFrame(frame);
@@ -1564,8 +1708,40 @@ const x=(v3.x+1)/2*W,y=(1-v3.y)/2*Hh,w=o.el.textContent.length*6.3+10;
 const jumps=document.createElement('div');jumps.className='jump';document.querySelector('.ticks').after(jumps)
 for(const e of E.filter(e=>[863,874,890,909,964,1020].includes(e.t)&&!e.s.includes('安和'))){const b=document.createElement('button');b.innerHTML=F(e.t)+'　'+({863:'報案',874:'救出',890:'控制',909:'截斷',964:'撲滅',1020:'完畢'})[e.t];b.onclick=()=>{playing=false;play.textContent='▶ 播放';setT(e.t)};jumps.append(b)}
 const select=document.createElement('select');select.add(new Option('查閱車組任務 · 建模 '+V.length+' 車',''));V.forEach(v=>select.add(new Option(v.id+'　'+TK[v.k][0],v.id)));select.onchange=()=>{if(select.value)pick(byId[select.value])};card.before(select)
+let ac=null,enabled=false,output,age=20,sceneRun=false
+function audioOn(){
+ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();output=ac.createGain();output.connect(ac.destination)}
+ ac.resume();enabled=true;output.gain.value=.35;$('sound').textContent='音效開啟';$('sound').setAttribute('aria-pressed','true')
+}
+function mute(){enabled=false;if(output)output.gain.value=0;$('sound').textContent='音效關閉';$('sound').setAttribute('aria-pressed','false')}
+$('sound').onclick=()=>enabled?mute():audioOn()
+function boom(){
+ if(!enabled)return
+ const t=ac.currentTime,buf=ac.createBuffer(1,Math.floor(ac.sampleRate*2.4),ac.sampleRate),a=buf.getChannelData(0)
+ let low=0
+ for(let j=0;j<a.length;j++){
+ let s=j/ac.sampleRate,w=Math.random()*2-1;low=.952*low+.048*w
+ let p=0
+ for(let delay of [0,.134,.31]){
+ let v=s-delay;if(v<0)continue
+ p+=(delay?.24:1)*(w*.53*Math.exp(-v*34)+low*3.5*Math.exp(-v*2.7)+.62*Math.sin(6.283*(41*v+4.7*(1-Math.exp(-18*v))))*Math.exp(-v*5))
+ }
+ a[j]=Math.tanh(p)*Math.min(1,s*900)
+ }
+ let src=ac.createBufferSource();src.buffer=buf;src.connect(output);src.start(t)
+}
+$('burst').onclick=()=>{if(enabled)ac.resume();sceneRun=true;age=-1.25;setT(862.75);playing=true;play.textContent='❚❚ 暫停';view(...V2)}
+function cancelIntro(){sceneRun=false;age=20}
+$('tl').addEventListener('input',()=>{cancelIntro();playing=false;play.textContent='▶ 播放'},true)
+$('rst').addEventListener('click',cancelIntro,true)
+document.querySelector('.jump').addEventListener('click',cancelIntro,true)
+const flash=new THREE.Sprite(new THREE.SpriteMaterial({map:tFire,depthWrite:false,transparent:true,blending:THREE.AdditiveBlending}));P.add(flash);flash.position.set(5.4,-8,1.9)
+
+
+$('shop').onclick=()=>view([-1,7,17.5],[1,5.9,-1])
+$('across').onclick=()=>view([4.8,5.6,3.65],[5.6,1.9,13])
 setT(875);requestAnimationFrame(frame);
 }
 </script>
-</body>
+<style>@media(max-width:600px){body .top h1{font-size:18px}body .top h1 span{font-size:11px}body .views button{font-size:11px;padding:4px;min-height:25px}body .views{gap:3px}body .stage{height:54svh}}</style></body>
 </html>
